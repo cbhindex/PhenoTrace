@@ -1,0 +1,63 @@
+# .gitignore for PhenoTrace.
+# Patient-derived material (slide images, tile embeddings, tables with patient
+# identifiers, ages or dates) is never committed. Only one trained checkpoint
+# is distributed: plug_and_play/weights/pheno_mycn_k6_fold9.ckpt.
+
+# Python caches and build artefacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Training logs
+*.log
+neuro_logs/
+lightning_logs/
+wandb/
+
+# Data and outputs (patient-derived or too large)
+data/wsi_embeddings/
+results/
+experiments/**/data/
+experiments/gmm_clustermap/SUMMARY.md
+visualization/*.png
+*.npy
+*.npz
+*.h5
+*.svs
+*.ndpi
+*.mrxs
+*.scn
+*.tif
+*.tiff
+*.xls
+*.xlsx
+
+# No table under data/ is committed, except the synthetic example.
+data/**/*.csv
+data/**/*.tsv
+!data/example/**
+
+# Checkpoints and saved tensors; the one published checkpoint is re-included.
+*.ckpt
+*.pth
+*.pt
+!plug_and_play/weights/pheno_mycn_k6_fold9.ckpt

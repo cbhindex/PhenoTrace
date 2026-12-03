@@ -1,0 +1,97 @@
+cff-version: 1.2.0
+message: "If you use PhenoTrace or the Pheno-MYCN weights, please cite the paper below."
+title: "PhenoTrace"
+abstract: >-
+  PhenoTrace relates a slide-level molecular label to recurring,
+  pathologist-recognisable tissue patterns in H&E whole-slide images. It
+  includes Pheno-MYCN, trained on MYCN amplification in paediatric
+  neuroblastoma.
+type: software
+version: 1.0.0
+license: GPL-3.0-only
+repository-code: "https://github.com/cbhindex/PhenoTrace"
+keywords:
+  - computational pathology
+  - digital pathology
+  - neuroblastoma
+  - MYCN
+  - multiple-instance learning
+  - interpretability
+authors:
+  - given-names: Binghao
+    family-names: Chai
+    email: binghao.chai@icr.ac.uk
+    affiliation: "The Institute of Cancer Research, London"
+  - given-names: Olga
+    family-names: Fourkioti
+    email: olga.fourkioti@icr.ac.uk
+    affiliation: "The Institute of Cancer Research, London"
+  - given-names: Reed
+    family-names: Naidoo
+    affiliation: "The Institute of Cancer Research, London; Sentinal4D Limited, London"
+  - given-names: Matt
+    family-names: De Vries
+    affiliation: "Sentinal4D Limited, London"
+  - given-names: Saira
+    family-names: Waqar Ahmed
+    affiliation: "Great Ormond Street Hospital, London"
+  - given-names: Thomas
+    family-names: Jacques
+    affiliation: "Great Ormond Street Hospital, London; University College London"
+  - given-names: Sally
+    family-names: George
+    affiliation: "The Institute of Cancer Research, London; The Royal Marsden Hospital, Sutton"
+  - given-names: Louis
+    family-names: Chesler
+    affiliation: "The Institute of Cancer Research, London; Children's Cancer Institute, Randwick, Australia"
+  - given-names: John Ciaran
+    family-names: Hutchinson
+    affiliation: "Great Ormond Street Hospital, London"
+  - given-names: Chris
+    family-names: Bakal
+    email: chris.bakal@icr.ac.uk
+    affiliation: "The Institute of Cancer Research, London; Sentinal4D Limited, London"
+preferred-citation:
+  type: article
+  title: >-
+    Mapping the morphological footprint of oncogenic alterations in routine
+    histology
+  year: 2026
+  journal: bioRxiv
+  doi: "10.64898/2026.08.20.745848"
+  url: "https://doi.org/10.64898/2026.08.20.745848"
+  status: preprint
+  authors:
+    - given-names: Binghao
+      family-names: Chai
+      email: binghao.chai@icr.ac.uk
+      affiliation: "The Institute of Cancer Research, London"
+    - given-names: Olga
+      family-names: Fourkioti
+      email: olga.fourkioti@icr.ac.uk
+      affiliation: "The Institute of Cancer Research, London"
+    - given-names: Reed
+      family-names: Naidoo
+      affiliation: "The Institute of Cancer Research, London; Sentinal4D Limited, London"
+    - given-names: Matt
+      family-names: De Vries
+      affiliation: "Sentinal4D Limited, London"
+    - given-names: Saira
+      family-names: Waqar Ahmed
+      affiliation: "Great Ormond Street Hospital, London"
+    - given-names: Thomas
+      family-names: Jacques
+      affiliation: "Great Ormond Street Hospital, London; University College London"
+    - given-names: Sally
+      family-names: George
+      affiliation: "The Institute of Cancer Research, London; The Royal Marsden Hospital, Sutton"
+    - given-names: Louis
+      family-names: Chesler
+      affiliation: "The Institute of Cancer Research, London; Children's Cancer Institute, Randwick, Australia"
+    - given-names: John Ciaran
+      family-names: Hutchinson
+      affiliation: "Great Ormond Street Hospital, London"
+    - given-names: Chris
+      family-names: Bakal
+      email: chris.bakal@icr.ac.uk
+      affiliation: "The Institute of Cancer Research, London; Sentinal4D Limited, London"

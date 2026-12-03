@@ -1,0 +1,19 @@
+# Dependencies for the scripts in visualization/ (same list as the `viz` extra:
+# pip install -e ".[viz]"). openslide-python needs the libopenslide C library:
+#     conda install -c conda-forge openslide-python
+# (or `apt install openslide-tools`) before installing this file.
+pyyaml>=5.4
+torch>=1.12
+numpy>=1.21,<2
+pandas>=1.3,<3
+scikit-learn>=1.0
+scipy>=1.7
+torchvision>=0.13
+matplotlib>=3.5
+seaborn>=0.12
+umap-learn>=0.5
+shap>=0.41
+h5py>=3.6
+opencv-python-headless>=4.5
+openslide-python>=1.1
+Pillow>=9.0

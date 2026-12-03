@@ -1,0 +1,68 @@
+name: CI
+
+# Checks that the package installs, the bundled model reproduces its reference
+# outputs, and training runs end to end on synthetic data. The analyses in
+# experiments/ are only compiled: their inputs are patient data and are not
+# distributed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the package (CPU-only torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[test]"
+
+      # Inference must work without PyTorch Lightning, so these steps run on the
+      # base install, before the training extra is added.
+      - name: Imports and command line (base install)
+        run: |
+          python -c "from phenotrace import PhenoTracePredictor, __version__; print(__version__)"
+          phenotrace --version
+          python -c "import torch; torch.save(torch.randn(64, 1024), 'slide.pt')"
+          phenotrace predict --features slide.pt --device cpu
+
+      - name: Regression tests (base install)
+        run: pytest -q -rs tests
+
+      - name: Every script compiles
+        run: python -m compileall -q phenotrace scripts experiments visualization tests
+
+      - name: Configs and citation metadata parse
+        run: |
+          python -c "
+          import yaml, glob
+          for f in glob.glob('phenotrace/configs/*.yaml') + ['visualization/heatmap_config.yaml', 'CITATION.cff']:
+              yaml.safe_load(open(f)); print('ok', f)
+          "
+
+      # Training needs PyTorch Lightning 1.x, which needs torch < 2.1 (Python 3.10).
+      - name: Training smoke test (train extra)
+        if: matrix.python-version == '3.10'
+        run: |
+          pip install "torch>=1.12,<2.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[train,test]"
+          pytest -q -rs tests

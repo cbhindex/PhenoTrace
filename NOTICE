@@ -1,0 +1,77 @@
+PhenoTrace
+==========
+
+PhenoTrace relates a slide-level molecular label to recurring tissue patterns in
+H&E whole-slide images. This repository also holds Pheno-MYCN, PhenoTrace trained
+on MYCN amplification in paediatric neuroblastoma, and the analyses reported in
+the accompanying paper.
+
+Copyright (C) 2024-2026 Dr Olga Fourkioti and Dr Binghao Chai.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License v3.0 as published by the Free
+Software Foundation. See the LICENSE file for the full licence text.
+
+The GPL-3.0 licence covers the source code. The trained model weights in
+plug_and_play/weights/ are licensed separately, for non-commercial academic
+research only: see plug_and_play/weights/LICENSE-WEIGHTS.md.
+
+--------------------------------------------------------------------------------
+Authors
+--------------------------------------------------------------------------------
+
+Dr Olga Fourkioti (https://github.com/olgarithmics)
+  * The PhenoTrace model (attention MIL + GMM phenotype branch) and its
+    training and inference code.
+  * The SHAP analysis and the phenotype-score (GMM responsibility) analysis.
+  * The scripts in visualization/.
+
+Dr Binghao Chai (https://bhchai.com/, https://github.com/cbhindex)
+  * The other analyses in experiments/ (survival, slide clustering, latent
+    space, cell-level statistics, cohort description and others).
+  * Review and refactoring of the PhenoTrace code.
+
+--------------------------------------------------------------------------------
+Third-party code and models
+--------------------------------------------------------------------------------
+
+The licences of the projects below continue to apply to the parts derived from
+them. The adapted files say so in their headers.
+
+* CLAM (Mahmood Lab). License: GPL-3.0. https://github.com/mahmoodlab/CLAM
+  The attention-MIL classifier (phenotrace/models/CLAM_SB.py, models/utils.py)
+  and the whole-slide-image utilities in visualization/ (wsi_core/, vis_utils/,
+  clam_utils/, clam_datasets/) are adapted from CLAM. PhenoTrace is released
+  under GPL-3.0 accordingly.
+
+* TransMIL (Shao et al., NeurIPS 2021). https://github.com/szc19990412/TransMIL
+  The TransMIL baseline (phenotrace/models/TransMIL.py) and the structure of
+  the training code (phenotrace/models/model_interface.py,
+  phenotrace/datasets/, phenotrace/utils/utils.py, scripts/train.py) are
+  adapted from the TransMIL repository. That repository did not state a
+  licence when this code was adapted; it is used here with attribution.
+
+* timm, PyTorch Image Models (Ross Wightman). License: Apache-2.0.
+  https://github.com/huggingface/pytorch-image-models
+  The optimizer code in phenotrace/optimizers/ is adapted from timm. The
+  Apache-2.0 licence text is in LICENSES/Apache-2.0-timm.txt. timm's RAdam is
+  from https://github.com/LiyuanLucasLiu/RAdam and its Lookahead from
+  https://github.com/alphadl/lookahead.pytorch.
+
+* nystrom-attention (Phil Wang). License: MIT.
+  https://github.com/lucidrains/nystrom-attention
+  A dependency of the TransMIL baseline (not redistributed).
+
+* UNI (Mahmood Lab). License: CC BY-NC-ND 4.0. https://github.com/mahmoodlab/UNI
+  Used outside this repository to compute the tile features the models read.
+  Under UNI's terms, models trained on UNI outputs are derivatives and may not
+  be used commercially without approval; the Pheno-MYCN weights are therefore
+  licensed separately (plug_and_play/weights/LICENSE-WEIGHTS.md). The source
+  code contains no UNI-derived material.
+
+* HoVer-Net (vqdang). License: MIT. https://github.com/vqdang/hover_net
+  and SI-MIL (Kapse et al., CVPR 2024).
+  Used outside this repository to segment nuclei and compute the cell-level
+  features read by the analyses.
+
+Each upstream project remains the property of its authors.

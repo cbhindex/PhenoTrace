@@ -1,0 +1,43 @@
+# CLAM-SB baseline: the Pheno-MYCN model (pheno_mycn_k6.yaml) with the GMM
+# phenotype branch switched off (use_gmm: False); every other setting is the same.
+# See pheno_mycn_k6.yaml for the Data paths.
+General:
+    comment:
+    seed: 12321
+    fp16: False
+    precision: 32
+    multi_gpu_mode: dp
+    gpus: [0]
+    epochs: &epoch 12
+    grad_acc: 2
+    frozen_bn: False
+    patience: 10
+    server: train          # 'train' to fit, 'test' to evaluate checkpoints
+    log_path: neuro_logs/
+Data:
+    dataset_name: slide_data
+    data_shuffle: False
+    data_dir: /path/to/uni_feats/pt_files/
+    label_dir: /path/to/cv_splits/
+    fold: 0
+    nfold: 10
+    train_dataloader:
+        batch_size: 1
+        num_workers: 8
+    test_dataloader:
+        batch_size: 1
+        num_workers: 8
+Model:
+    name: CLAM_SB
+    n_classes: 2
+    l: 6                   # unused without the GMM branch
+    use_gmm: False         # no GMM branch: plain CLAM-SB
+Optimizer:
+    opt: Lookahead_radam
+    lr: 0.0002
+    opt_eps: null
+    opt_betas: null
+    momentum: null
+    weight_decay: 0.00001
+Loss:
+    base_loss: CrossEntropyLoss

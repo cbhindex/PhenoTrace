@@ -1,0 +1,43 @@
+# Conda environment for everything in this repository: inference, training,
+# visualization and the analyses. This is the tested stack (Python 3.10,
+# PyTorch 2.0.1 with CUDA 11.8).
+#
+#   conda env create -f environment.yml
+#   conda activate phenotrace
+#   pip install -e .
+#
+# GPU: these CUDA 11.8 builds do not support the newest NVIDIA GPUs (for example
+# the RTX 50 series). On such a GPU, run inference with `--device cpu`, or use a
+# newer PyTorch for inference only (README, option A).
+# CPU-only machine: replace "cu118" with "cpu" on the three lines marked below.
+name: phenotrace
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - openslide-python        # brings the libopenslide C library used by visualization/
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu118   # cu118 -> cpu
+      - torch==2.0.1+cu118                                         # cu118 -> cpu
+      - torchvision==0.15.2+cu118                                  # cu118 -> cpu
+      - pytorch-lightning==1.9.5
+      - torchmetrics==0.11.4
+      - "setuptools<81"               # Lightning 1.x imports pkg_resources
+      - nystrom-attention             # TransMIL baseline
+      - "numpy<2"
+      - "pandas<3"
+      - scikit-learn
+      - "scipy>=1.15,<1.16"           # pinned: the UMAP layouts depend on it
+      - pyyaml
+      - addict
+      - matplotlib
+      - seaborn
+      - umap-learn==0.5.12            # pinned: the UMAP layouts depend on it
+      - h5py
+      - opencv-python-headless
+      - Pillow
+      - lifelines
+      - statsmodels
+      - shap
+      - pytest
