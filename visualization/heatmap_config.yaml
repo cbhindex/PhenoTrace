@@ -1,0 +1,73 @@
+
+# Settings read by the visualization scripts (create_map.py, cell_level_maps.py,
+# prototype_analysis.py). Adapted from CLAM's heatmap config (Mahmood Lab,
+# GPL-3.0; see NOTICE). Paths are placeholders: edit them for your own data.
+# Several keys are kept only because the scripts load whole sections at once.
+---
+exp_arguments:
+  # number of classes
+  n_classes: 2
+  # name tag for saving generated figures and assets
+  save_exp_code: maps
+  # where to save raw asset files
+  raw_save_dir: results/fold_9/images/
+  batch_size: 384
+data_arguments:
+  # folder of whole-slide image files; the slide list is taken from its file names
+  data_dir: /path/to/neuroblastoma_slides/
+  data_dir_key: source
+  # csv list containing slide_ids (can additionally have seg/patch parameters, class labels, etc.)
+  process_list:
+  # preset file for segmentation/patching; leave empty to use the built-in
+  # defaults (CLAM's preset CSVs are not distributed with this repository)
+  preset:
+  # file extension for slides
+  slide_ext: .svs
+  # label dictionary for str: integer mapping (optional)
+  label_dict:
+    non_amplified: 0
+    mycn_amplified: 1
+patching_arguments:
+  # arguments for patching
+  patch_size: 224
+  overlap: 0
+  patch_level: 0
+  custom_downsample: 1
+heatmap_arguments:
+  # downsample at which to visualize heatmap (-1 refers to downsample closest to 32x downsample)
+  vis_level: 1
+  # transparency for overlaying heatmap on background (0: background only, 1: foreground only)
+  alpha: 0.4
+  # whether to use a blank canvas instead of original slide
+  blank_canvas: false
+  # whether to also save the original H&E image
+  save_orig: true
+  # file extension for saving heatmap/original image
+  save_ext: svs
+  # whether to calculate percentile scores in reference to the set of non-overlapping patches
+  use_ref_scores: true
+  # whether to use gaussian blur for further smoothing
+  blur: true
+  # whether to shift the 4 default corner points for checking if a patch is inside a foreground contour
+  use_center_shift: true
+  # whether to only compute heatmap for ROI specified by x1, x2, y1, y2
+  use_roi: false
+  # whether to calculate heatmap with specified overlap (by default, coarse heatmap without overlap is always calculated)
+  calc_heatmap: false
+  # whether to binarize attention scores
+  binarize: false
+  # binarization threshold: (0, 1)
+  binary_thresh: -1
+  # factor for downscaling the heatmap before final display
+  custom_downsample: 1
+  cmap: jet
+sample_arguments:
+  samples:
+    - name: "topk_high_attention"
+      sample: true
+      seed: 1
+      k: 10 # save top-k patches
+      mode: topk
+
+
+

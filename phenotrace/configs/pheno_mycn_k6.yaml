@@ -1,0 +1,46 @@
+# Pheno-MYCN: the PhenoTrace model (attention MIL + GMM phenotype branch) trained
+# on slide-level MYCN-amplification labels with K = 6 phenotypic clusters.
+#
+# Set the two Data paths to your own data (formats in data/README.md):
+#   data_dir  : folder of per-slide UNI tile embeddings (<slide_id>.pt)
+#   label_dir : folder of hold-out split CSVs (fold0.csv ... fold9.csv)
+General:
+    comment:
+    seed: 12321
+    fp16: False
+    precision: 32
+    multi_gpu_mode: dp
+    gpus: [0]
+    epochs: &epoch 12
+    grad_acc: 2
+    frozen_bn: False
+    patience: 10
+    server: train          # 'train' to fit, 'test' to evaluate checkpoints
+    log_path: neuro_logs/
+Data:
+    dataset_name: slide_data
+    data_shuffle: False
+    data_dir: /path/to/uni_feats/pt_files/      # <slide_id>.pt tile embeddings
+    label_dir: /path/to/cv_splits/              # contains fold0.csv ... foldN.csv
+    fold: 0
+    nfold: 10
+    train_dataloader:
+        batch_size: 1
+        num_workers: 8
+    test_dataloader:
+        batch_size: 1
+        num_workers: 8
+Model:
+    name: CLAM_SB
+    n_classes: 2
+    l: 6                   # number of phenotypic clusters K (scripts/train.py --l overrides it)
+    use_gmm: True          # False gives the CLAM-SB baseline (clam_sb_baseline.yaml)
+Optimizer:
+    opt: Lookahead_radam
+    lr: 0.0002
+    opt_eps: null
+    opt_betas: null
+    momentum: null
+    weight_decay: 0.00001
+Loss:
+    base_loss: CrossEntropyLoss
